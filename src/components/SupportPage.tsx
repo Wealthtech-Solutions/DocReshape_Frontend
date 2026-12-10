@@ -7,6 +7,9 @@ import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } fr
 import { LockError } from "./LockError";
 import "./support.css";
 
+const whatsappNumber = import.meta.env.VITE_SUPPORT_WHATSAPP_NUMBER?.trim() ?? "";
+const whatsappUrl = /^\d+$/.test(whatsappNumber) ? `https://wa.me/${whatsappNumber}` : undefined;
+
 const feedbackOptions = [
   { value: "complaint", title: "Report a problem" },
   { value: "suggestion", title: "Suggest an improvement" },
@@ -52,25 +55,27 @@ export default function SupportPage() {
         <p>Get help with DocReshape or tell us what to improve.</p>
       </header>
       <div className="dc-support-layout">
-        <section
-          className="dc-support-contact"
-          aria-labelledby="support-whatsapp"
-        >
-          <span className="dc-support-icon">
-            <MessageCircle size={23} aria-hidden />
-          </span>
-          <div>
-            <h2 id="support-whatsapp">WhatsApp support</h2>
-          </div>
-          <a
-            className="dc-support-whatsapp"
-            href="https://wa.me/2347083875264"
-            target="_blank"
-            rel="noopener noreferrer"
+        {whatsappUrl && (
+          <section
+            className="dc-support-contact"
+            aria-labelledby="support-whatsapp"
           >
-            Chat on WhatsApp <ArrowUpRight size={17} aria-hidden />
-          </a>
-        </section>
+            <span className="dc-support-icon">
+              <MessageCircle size={23} aria-hidden />
+            </span>
+            <div>
+              <h2 id="support-whatsapp">WhatsApp support</h2>
+            </div>
+            <a
+              className="dc-support-whatsapp"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp <ArrowUpRight size={17} aria-hidden />
+            </a>
+          </section>
+        )}
         <section
           className="dc-panel dc-support-form"
           aria-labelledby="support-feedback"

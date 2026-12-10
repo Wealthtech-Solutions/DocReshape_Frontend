@@ -2,6 +2,12 @@
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
+## Frontend environment
+
+Copy `.env.example` to `.env` in `frontend` before starting Vite. The example points to the local backend on port 8000. Set `VITE_API_URL` to the deployed API origin in the frontend build environment, or leave it empty if the frontend and API share an origin. Set `VITE_SUPPORT_WHATSAPP_NUMBER` to the international support number using digits only to display the WhatsApp link. Restart Vite or rebuild after changing these values.
+
+Vite includes `VITE_*` values in the browser bundle. Keep credentials and private keys in the backend environment.
+
 ## Google and Apple sign-up
 
 Set `FRONTEND_URL` and `OAUTH_API_URL` in the backend's environment to the public frontend and API origins. Local Google development defaults to `http://localhost:8080` and `http://localhost:8000`. For a separate API origin, set `VITE_API_URL` in the frontend environment before building.

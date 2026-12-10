@@ -2,6 +2,7 @@
 .dc-support-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: 1rem; align-items: start; }
 .dc-support-layout h2 { font-size: 1.23rem; font-weight: 740; letter-spacing: -.035em; }
 .dc-support-contact, .dc-support-form { padding: clamp(1rem, 2.6vw, 1.55rem); }
+.dc-support-form:only-child { grid-column: 1 / -1; }
 .dc-support-contact { display: grid; justify-items: start; gap: .85rem; border-radius: .7rem; background: #193a30; color: #f6fff8; }
 .dc-support-contact p { color: #cce0d4; font-size: .9rem; }
 .dc-support-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: .5rem; background: #def2e3; color: #255b42; }
