@@ -25,22 +25,29 @@ export async function continueWith(provider: SocialProvider, mode: AuthMode, nex
   window.location.assign(url);
 }
 
-export async function completeSocialAuth(provider: SocialProvider, code: string) {
+export async function completeSocialAuth(provider: SocialProvider, code: string, password?: string) {
   const key = verifierKey(provider);
   const verifier = sessionStorage.getItem(key);
   if (!verifier) throw new Error("Start again in the tab where you want to sign in.");
 
+  let passwordRequired = false;
   try {
-    const { data } = await AuthService.post("/oauth/exchange", { code, verifier });
+    const { data } = await AuthService.post("/oauth/exchange", { code, verifier, password });
     localStorage.setItem("token", data.token);
-    return { user: data.user, next: authReturnTo(sessionStorage.getItem(key + ".next")) };
+    return { passwordRequired: false as const, user: data.user, next: authReturnTo(sessionStorage.getItem(key + ".next")) };
   } catch (error) {
     if (axios.isAxiosError(error)) {
+      if (password === undefined && error.response?.status === 409 && error.response.data?.code === "google-password-required") {
+        passwordRequired = true;
+        return { passwordRequired: true as const };
+      }
       throw new Error(error.response?.data?.message || "Could not finish signing in. Please try again.");
     }
     throw error;
   } finally {
-    sessionStorage.removeItem(key);
-    sessionStorage.removeItem(key + ".next");
+    if (!passwordRequired) {
+      sessionStorage.removeItem(key);
+      sessionStorage.removeItem(key + ".next");
+    }
   }
 }

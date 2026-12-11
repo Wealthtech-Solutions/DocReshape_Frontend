@@ -41,10 +41,17 @@ export default function SocialOptions({ mode, disabled = false }: { mode: AuthMo
   const { hash, search } = useLocation();
   const [pending, setPending] = useState<SocialProvider>();
   const [message, setMessage] = useState("");
+  const [appleComingSoon, setAppleComingSoon] = useState(false);
   const callbackError = new URLSearchParams(hash.slice(1)).get("error");
   const error = message || errors.get(callbackError ?? "");
 
   const openProvider = async (provider: SocialProvider) => {
+    if (provider === "apple") {
+      setAppleComingSoon(true);
+      return;
+    }
+
+    setAppleComingSoon(false);
     setPending(provider);
     setMessage("");
     try {
@@ -74,7 +81,13 @@ export default function SocialOptions({ mode, disabled = false }: { mode: AuthMo
           </button>
         ))}
       </div>
-      {error && <AuthNotice>{error}</AuthNotice>}
+      {appleComingSoon ? (
+        <AuthNotice positive>
+          {mode === "signup"
+            ? "Sign in with Apple is coming soon. For now, sign up with Google or your email."
+            : "Sign in with Apple is coming soon. For now, sign in with Google or your email and password."}
+        </AuthNotice>
+      ) : error && <AuthNotice>{error}</AuthNotice>}
     </div>
   );
 }
